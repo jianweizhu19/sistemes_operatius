@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprint 2 · El duel: Windows contra Ubuntu (Windows 10/11)</title>
+<title>Sprint 2 · Pràctica de Windows (Windows 10/11)</title>
 <link rel="stylesheet" href="../css/estils.css">
 <style>
   .bloc-imatge {
@@ -38,8 +38,8 @@
   </nav>
   <div class="hero-titol">
     <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints_Windows.html">Índex de sprints Windows</a> / Sprint 2</p>
-    <h1>El duel · Windows contra Ubuntu</h1>
-    <p class="subtitol">Processos, formateig, particions, usuaris i permisos, còpies i tasques programades · Windows 10 o 11</p>
+    <h1>Sprint 2 · Processos, particions, permisos i tasques</h1>
+    <p class="subtitol">Windows 10 o 11</p>
   </div>
 </header>
 
@@ -57,7 +57,7 @@
         <tr><td>3</td><td><a href="#apartat3">Assalt 3 · Particions i sistemes de fitxers</a></td></tr>
         <tr><td>4</td><td><a href="#apartat4">Assalt 4 · Usuaris i permisos</a></td></tr>
         <tr><td>5</td><td><a href="#apartat5">Assalt 5 · Còpies i tasques programades</a></td></tr>
-        <tr><td>6</td><td><a href="#porta-final">Porta final i resum del duel</a></td></tr>
+        <tr><td>6</td><td><a href="#porta-final">Porta final i frase secreta</a></td></tr>
       </tbody>
     </table>
 
@@ -65,30 +65,27 @@
     <article class="apartat" id="apartat1">
       <h2>1. Assalt 1 · Processos</h2>
 
-      <h3>1.1 Control de prioritat, suspensió i impacte d'arrencada</h3>
-      <p>Per simular un procés que consumeix tota la CPU s'inicia una instància de PowerShell amb un bucle infinit (<code>Start-Process powershell -ArgumentList '-NoExit','-Command','while ($true) {}'</code>). A diferència d'Ubuntu (on es fan servir ordres com <code>nice</code>, <code>renice</code> o senyals <code>kill -STOP</code>), a Windows aquestes accions es realitzen directament des de les eines gràfiques del sistema: l'<strong>Administrador de tareas</strong> i el <strong>Monitor de recursos</strong>.</p>
-
       <div class="bloc-imatge">
         <p><strong>Eina utilitzada:</strong> Administrador de tareas (pestanya <em>Detalles</em>)</p>
-        <p><strong>Descripció:</strong> Localització del procés <code>powershell.exe</code> corresponent al minador en execució i canvi de la seva prioritat a <strong>Baja</strong> (equivalent a la classe <code>Idle</code>) des del menú contextual.</p>
+        <p><strong>Descripció:</strong> Localització del procés <code>powershell.exe</code> del minador en execució i canvi de la seva prioritat a <strong>Baja</strong>.</p>
         <img src="../Captura1w.png" alt="Captura 1 - Administrador de tareas amb prioritat Baja">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 1</code></p>
-        <p><strong>Descripció:</strong> Execució de l'script de comprovació de l'Assalt 1; un cop detectat el procés amb prioritat baixa, el sistema obre la <strong>Porta 1</strong> i mostra la primera clau.</p>
+        <p><strong>Descripció:</strong> Comprovació de l'assalt i obertura de la <strong>Porta 1</strong>. Clau obtinguda: <strong><code>+1000</code></strong>.</p>
         <img src="../Captura1_2w.png" alt="Captura 1.2 - Porta 1 oberta">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Eina utilitzada:</strong> Monitor de recursos (<code>resmon</code>, pestanya <em>CPU</em>)</p>
-        <p><strong>Descripció:</strong> Suspensió temporal del procés del minador mitjançant l'opció <em>Suspender proceso</em> (equivalent a <code>kill -STOP</code> a Linux), deixant el seu consum de CPU a 0 i marcant el seu estat com a <strong>Suspendido</strong>.</p>
+        <p><strong>Descripció:</strong> Suspensió del procés del minador mitjançant <em>Suspender proceso</em>, deixant-lo en estat <strong>Suspendido</strong> i sense consum de CPU.</p>
         <img src="../Captura2w.png" alt="Captura 2 - Monitor de recursos amb el procés suspès">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Eina utilitzada:</strong> Administrador de tareas (pestanya <em>Aplicaciones de arranque</em>)</p>
-        <p><strong>Descripció:</strong> Inspecció dels programes configurats per iniciar-se amb el sistema i anàlisi de la columna <strong>Impacto de inicio</strong>, on Windows mesura l'ús de CPU i disc de cada aplicació durant l'arrencada.</p>
+        <p><strong>Descripció:</strong> Revisió dels programes d'inici del sistema i de la columna <strong>Impacto de inicio</strong>.</p>
         <img src="../Captura3w.png" alt="Captura 3 - Aplicaciones de arranque i impacte d'inici">
       </div>
 
@@ -100,37 +97,34 @@
     <article class="apartat" id="apartat2">
       <h2>2. Assalt 2 · Formateig</h2>
 
-      <h3>2.1 Formateig ràpid vs. formateig complet i recuperació amb QPhotoRec</h3>
-      <p>El <strong>formateig ràpid</strong> només esborra la taula mestra de fitxers (MFT) del sistema NTFS, permetent recuperar els arxius intactes amb <strong>QPhotoRec</strong> i verificar-ne la integritat mitjançant <code>Get-FileHash</code>. En canvi, el <strong>formateig complet</strong> (desmarcant <em>Formato rápido</em>) sobreescriu tots els sectors del disc amb zeros, fent impossible qualsevol recuperació posterior.</p>
-
       <div class="bloc-imatge">
         <p><strong>Comandes executades:</strong> <code>Get-FileHash E:\* | Select-Object Hash, Path | Out-File C:\duel\originals.txt</code> i <code>Get-Content C:\duel\originals.txt</code></p>
-        <p><strong>Descripció:</strong> Càlcul i emmagatzematge de les empremtes digitals SHA256 dels fitxers originals (<code>foto.jpg</code> i <code>apunts.pdf</code>) abans de formatar la unitat <code>E:</code>.</p>
+        <p><strong>Descripció:</strong> Càlcul dels hashes SHA256 dels fitxers originals (<code>foto.jpg</code> i <code>apunts.pdf</code>) abans de formatar la unitat <code>E:</code>.</p>
         <img src="../Captura4w.png" alt="Captura 4 - Hashes SHA256 dels fitxers originals">
       </div>
 
       <div class="bloc-imatge">
-        <p><strong>Eina utilitzada:</strong> QPhotoRec (<code>qphotorec_win.exe</code>) + <code>Get-FileHash C:\duel\recup_dir.1\*</code></p>
-        <p><strong>Descripció:</strong> Recuperació dels fitxers després del formateig ràpid i comprovació que els hashes SHA256 dels fitxers recuperats coincideixen exactament amb els originals.</p>
-        <img src="../Captura4_2w.png" alt="Captura 4.2 - Hashes dels fitxers recuperats després del formateig ràpid">
+        <p><strong>Eina i comanda utilitzades:</strong> QPhotoRec (<code>qphotorec_win.exe</code>) + <code>Get-FileHash C:\duel\recup_dir.1\*</code></p>
+        <p><strong>Descripció:</strong> Recuperació dels fitxers després del formateig ràpid i comprovació que els seus hashes SHA256 coincideixen amb els originals.</p>
+        <img src="../Captura4_2w.png" alt="Captura 4.2 - Hashes dels fitxers recuperats">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 2</code></p>
-        <p><strong>Descripció:</strong> Verificació automàtica de la coincidència dels hashes entre els fitxers originals i els recuperats, obrint la <strong>Porta 2</strong>.</p>
+        <p><strong>Descripció:</strong> Verificació dels hashes recuperats i obertura de la <strong>Porta 2</strong>. Clau obtinguda: <strong><code>D'AURA</code></strong>.</p>
         <img src="../Captura4_3w.png" alt="Captura 4.3 - Porta 2 oberta">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Eina utilitzada:</strong> QPhotoRec sobre la unitat formatejada completament</p>
-        <p><strong>Descripció:</strong> Segon intent de recuperació després d'executar un <strong>formateig complet</strong> (sense <em>Formato rápido</em>) desant el resultat a <code>C:\duel\despres</code>, on QPhotoRec finalitza amb 0 fitxers recuperats.</p>
+        <p><strong>Descripció:</strong> Segon escaneig després d'un <strong>formateig complet</strong> (desmarcant <em>Formato rápido</em>), finalitzant amb 0 fitxers recuperats.</p>
         <img src="../Captura5w.png" alt="Captura 5 - Resultat de QPhotoRec després del formateig complet">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>Get-ChildItem C:\duel\despres -Recurse</code></p>
-        <p><strong>Descripció:</strong> Comprovació per consola que la carpeta <code>C:\duel\despres</code> no conté cap fitxer recuperat, demostrant que el formateig complet posa a zero tots els sectors del volum.</p>
-        <img src="../Captura5_2w.png" alt="Captura 5.2 - Carpeta despres sense fitxers recuperats">
+        <p><strong>Descripció:</strong> Comprovació que la carpeta <code>C:\duel\despres</code> no conté cap fitxer recuperat després del formateig complet.</p>
+        <img src="../Captura5_2w.png" alt="Captura 5.2 - Carpeta despres buida">
       </div>
 
       <h4>------------------------------------------------------------------------------------------------------------</h4>
@@ -141,30 +135,27 @@
     <article class="apartat" id="apartat3">
       <h2>3. Assalt 3 · Particions i sistemes de fitxers</h2>
 
-      <h3>3.1 Reducció de volum en calent, clústers de 64 KiB i muntatge en carpeta</h3>
-      <p>Des de l'eina gràfica <strong>Administración de discos</strong> es redueix la partició <code>E:</code> en 400 MB sense desmuntar-la i es crea un nou volum NTFS amb l'etiqueta <code>RADIOLOGIA</code>, mida de clúster de <strong>64K (65.536 bytes)</strong> i muntat directament dins la carpeta buida <code>C:\duel\radiologia</code> sense lletra d'unitat.</p>
-
       <div class="bloc-imatge">
         <p><strong>Eina i comanda utilitzades:</strong> Administración de discos + <code>fsutil fsinfo ntfsinfo C:\duel\radiologia\</code></p>
-        <p><strong>Descripció:</strong> Distribució del disc amb el volum <code>E:</code> reduït i la nova partició <code>RADIOLOGIA</code> muntada a carpeta, juntament amb la sortida de <code>fsutil</code> confirmant que <code>Bytes por clúster</code> és <strong>65536</strong>.</p>
+        <p><strong>Descripció:</strong> Reducció del volum <code>E:</code> en 400 MB, creació de la partició <code>RADIOLOGIA</code> muntada a <code>C:\duel\radiologia</code> sense lletra i sortida de <code>fsutil</code> confirmant <code>Bytes por clúster: 65536</code>.</p>
         <img src="../Captura6w.png" alt="Captura 6 - Administración de discos i fsutil">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Eina utilitzada:</strong> Explorador de fitxers (<em>Propiedades</em> de <code>E:\informe.txt</code>)</p>
-        <p><strong>Descripció:</strong> Finestra de propietats de l'arxiu de 3.000 bytes dins la unitat <code>E:</code> (clústers estàndard de 4 KiB), on <em>Tamaño</em> marca 3.000 bytes però <em>Tamaño en disco</em> ocupa <strong>4,00 KB (4.096 bytes)</strong>.</p>
+        <p><strong>Descripció:</strong> Propietats del fitxer de 3.000 bytes a la unitat <code>E:</code>, on <em>Tamaño en disco</em> marca <strong>4,00 KB (4.096 bytes)</strong>.</p>
         <img src="../Captura6_2w.png" alt="Captura 6.2 - Propiedades amb Tamaño en disco de 4 KB">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Eina utilitzada:</strong> Explorador de fitxers (<em>Propiedades</em> de <code>C:\duel\radiologia\informe.txt</code>)</p>
-        <p><strong>Descripció:</strong> Finestra de propietats del mateix arxiu de 3.000 bytes dins el volum <code>RADIOLOGIA</code>, on la fragmentació interna fa que <em>Tamaño en disco</em> pugi a <strong>64,0 KB (65.536 bytes)</strong>.</p>
+        <p><strong>Descripció:</strong> Propietats del mateix fitxer de 3.000 bytes al volum <code>RADIOLOGIA</code>, on <em>Tamaño en disco</em> passa a ser <strong>64,0 KB (65.536 bytes)</strong>.</p>
         <img src="../Captura6_3w.png" alt="Captura 6.3 - Propiedades amb Tamaño en disco de 64 KB">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 3</code></p>
-        <p><strong>Descripció:</strong> Comprovació que el volum muntat a <code>C:\duel\radiologia\</code> té una mida de bloc de 65.536 bytes, obrint la <strong>Porta 3</strong>.</p>
+        <p><strong>Descripció:</strong> Verificació del volum i de la mida de clúster de 64 KiB, obrint la <strong>Porta 3</strong>. Clau obtinguda: <strong><code>DUEL</code></strong>.</p>
         <img src="../Captura6_4w.png" alt="Captura 6.4 - Porta 3 oberta">
       </div>
 
@@ -176,36 +167,33 @@
     <article class="apartat" id="apartat4">
       <h2>4. Assalt 4 · Usuaris i permisos</h2>
 
-      <h3>4.1 Gestió d'usuaris locals, ACL explícites i verificació d'accés</h3>
-      <p>Es creen els usuaris locals <code>ona</code> i <code>pau</code> i el grup <code>artistes</code> (afegint-hi només <code>ona</code>). Sobre la carpeta <code>C:\PixelForge\art</code> es deshabilita l'herència de permisos i s'eliminen els grups <code>Usuarios</code> i <code>Usuarios autentificados</code> perquè només el grup <code>artistes</code> tingui permís de modificació.</p>
-
       <div class="bloc-imatge">
-        <p><strong>Eina utilitzada:</strong> Propiedades de <code>C:\PixelForge\art</code> → <em>Opciones avanzadas</em> → pestanya <em>Acceso efectivo</em></p>
-        <p><strong>Descripció:</strong> Càlcul de permisos efectius per a l'usuari <code>pau</code>, on totes les caselles apareixen amb una creu vermella confirmant que no té cap accés a la carpeta.</p>
+        <p><strong>Eina utilitzada:</strong> Propiedades de <code>C:\PixelForge\art</code> → <em>Opciones avanzadas</em> → <em>Acceso efectivo</em></p>
+        <p><strong>Descripció:</strong> Comprovació dels permisos efectius de l'usuari <code>pau</code> sobre <code>C:\PixelForge\art</code>, mostrant que té l'accés denegat.</p>
         <img src="../Captura7w.png" alt="Captura 7 - Pestanya Acceso efectivo d'en Pau">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>icacls C:\PixelForge\art</code></p>
-        <p><strong>Descripció:</strong> Llistat de la llista de control d'accés (ACL) de la carpeta, verificant que només hi consten <code>artistes:(OI)(CI)(M)</code>, <code>SYSTEM:(OI)(CI)(F)</code> i <code>Administradores:(OI)(CI)(F)</code> sense permisos heretats.</p>
+        <p><strong>Descripció:</strong> Verificació dels permisos explícits de la carpeta, on només <code>artistes:(OI)(CI)(M)</code>, <code>SYSTEM</code> i <code>Administradores</code> tenen accés.</p>
         <img src="../Captura7_2w.png" alt="Captura 7.2 - Llista de permisos amb icacls">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comandes executades:</strong> <code>runas /user:pau cmd</code> i <code>echo hola &gt; C:\PixelForge\art\pau.txt</code></p>
-        <p><strong>Descripció:</strong> Prova real d'escriptura iniciant una sessió de consola com a <code>pau</code>; en intentar crear el fitxer dins de <code>C:\PixelForge\art</code>, Windows retorna <strong>Acceso denegado</strong>.</p>
+        <p><strong>Descripció:</strong> Prova d'escriptura amb l'usuari <code>pau</code> retornant <strong>Acceso denegado</strong>.</p>
         <img src="../Captura7_3w.png" alt="Captura 7.3 - Accés denegat amb runas per a Pau">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comandes executades:</strong> <code>runas /user:ona cmd</code> i <code>echo hola &gt; C:\PixelForge\art\ona.txt</code></p>
-        <p><strong>Descripció:</strong> Prova real d'escriptura iniciant una sessió de consola com a <code>ona</code> (membre del grup <code>artistes</code>), creant correctament el fitxer <code>ona.txt</code> sense errors.</p>
+        <p><strong>Descripció:</strong> Prova d'escriptura amb l'usuari <code>ona</code> (membre del grup <code>artistes</code>), creant el fitxer correctament.</p>
         <img src="../Captura7_3_2w.png" alt="Captura 7.3.2 - Escriptura permesa amb runas per a Ona">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 4</code></p>
-        <p><strong>Descripció:</strong> Validació de les ACL de <code>C:\PixelForge\art</code> i de la composició del grup <code>artistes</code>, obrint la <strong>Porta 4</strong>.</p>
+        <p><strong>Descripció:</strong> Validació dels usuaris, grups i permisos NTFS configurats, obrint la <strong>Porta 4</strong>. Clau obtinguda: <strong><code>SUPERAT</code></strong>.</p>
         <img src="../Captura7_4w.png" alt="Captura 7.4 - Porta 4 oberta">
       </div>
 
@@ -217,36 +205,33 @@
     <article class="apartat" id="apartat5">
       <h2>5. Assalt 5 · Còpies i tasques programades</h2>
 
-      <h3>5.1 Sincronització en mirall amb <code>robocopy</code> i tasques al Programador de tareas</h3>
-      <p>Es fa una còpia mirall de <code>C:\PixelForge</code> a <code>E:\copies\pixelforge</code> amb <code>robocopy /MIR</code> (equivalent a <code>rsync -a --delete</code>) i es comprova com l'opció <code>/L</code> (simulació) detecta fitxers esborrats a l'origen abans d'eliminar-los de la còpia. Finalment, s'automatitza la còpia nocturna al <strong>Programador de tareas</strong>.</p>
-
       <div class="bloc-imatge">
         <p><strong>Comandes executades:</strong> <code>Remove-Item C:\PixelForge\art\ona.txt</code> i <code>robocopy C:\PixelForge E:\copies\pixelforge /MIR /L</code></p>
-        <p><strong>Descripció:</strong> Execució en mode simulació (<code>/L</code>) després d'esborrar <code>ona.txt</code> de la carpeta original; <code>robocopy</code> assenyala <code>*Archivo EXTRA 7 ona.txt</code> advertint que l'eliminaria de la còpia si s'executés sense <code>/L</code>.</p>
+        <p><strong>Descripció:</strong> Simulació amb <code>/L</code> després d'esborrar <code>ona.txt</code> de l'origen, mostrant l'avís <code>*Archivo EXTRA 7 ona.txt</code> sense esborrar-lo de la còpia.</p>
         <img src="../Captura8w.png" alt="Captura 8 - Sortida de robocopy /MIR /L amb Archivo EXTRA">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>robocopy E:\copies\pixelforge\art C:\PixelForge\art ona.txt</code></p>
-        <p><strong>Descripció:</strong> Recuperació del fitxer <code>ona.txt</code> des de la còpia de seguretat cap a la carpeta original, confirmant a la taula de resum <code>Copiado: 1</code>.</p>
+        <p><strong>Descripció:</strong> Recuperació de <code>ona.txt</code> des de la còpia de seguretat cap a la carpeta original.</p>
         <img src="../Captura8_2w.png" alt="Captura 8.2 - Recuperació del fitxer ona.txt amb robocopy">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Eina utilitzada:</strong> Programador de tareas (<code>taskschd.msc</code>, tasca <code>Copia de la nit</code>)</p>
-        <p><strong>Descripció:</strong> Tasca programada <code>Copia de la nit</code> mostrant la pestanya <strong>Desencadenadores</strong> configurada amb execució diària a les 2:00 i en iniciar sessió, a més de l'opció d'executar-la tan aviat com sigui possible si el PC estava apagat.</p>
+        <p><strong>Descripció:</strong> Configuració de la tasca <code>Copia de la nit</code> amb la pestanya <strong>Desencadenadores</strong> (diàriament a les 2:00 i en iniciar sessió).</p>
         <img src="../Captura9w.png" alt="Captura 9 - Tasca Copia de la nit i pestanya Desencadenadores">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>Get-Content E:\copies\copia.log -Tail 8</code></p>
-        <p><strong>Descripció:</strong> Visualització de les últimes 8 línies del fitxer de registre <code>E:\copies\copia.log</code> generat en executar manualment la tasca programada amb el paràmetre <code>/LOG+</code>.</p>
+        <p><strong>Descripció:</strong> Visualització de les últimes línies del registre <code>copia.log</code> generat després d'executar la tasca programada.</p>
         <img src="../Captura9_2w.png" alt="Captura 9.2 - Final del fitxer de registre copia.log">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 5</code></p>
-        <p><strong>Descripció:</strong> Verificació de l'existència de la tasca programada, de la configuració <code>StartWhenAvailable</code> i del fitxer <code>copia.log</code>, obrint la <strong>Porta 5</strong>.</p>
+        <p><strong>Descripció:</strong> Verificació de la tasca programada i del registre de còpies, obrint la <strong>Porta 5</strong>. Clau obtinguda: <strong><code>CRO</code></strong>.</p>
         <img src="../Captura9_3w.png" alt="Captura 9.3 - Porta 5 oberta">
       </div>
 
@@ -256,23 +241,11 @@
 
     <!-- PORTA FINAL -->
     <article class="apartat" id="porta-final">
-      <h2>6. Porta final i resum del duel</h2>
+      <h2>6. Porta final · Frase secreta</h2>
+      <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 6</code></p>
+      <p>En ajuntar les claus de les cinc portes en ordre s'obté la frase secreta final: <strong><code>+1000 D'AURA DUEL SUPERAT CRO</code></strong></p>
 
-      <p>Un cop obertes les cinc portes dels assalts anteriors, l'execució de <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 6</code> reuneix les cinc claus parcials per formar la frase secreta del duel.</p>
-
-      <table class="taula-apartats">
-        <thead>
-          <tr><th>Assalt</th><th>El millor de Windows</th><th>El millor d'Ubuntu</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Processos</strong></td><td>Tot en una finestra i mesura de l'impacte d'inici</td><td>Ordres curtes, senyals i <code>nohup</code></td></tr>
-          <tr><td><strong>Formateig</strong></td><td>El formateig complet escriu zeros sense ordres extra</td><td>Totes les eines de recuperació al sistema</td></tr>
-          <tr><td><strong>Particions</strong></td><td>Encongir un volum NTFS en calent des d'un assistent</td><td>Llegeix i escriu NTFS (Windows no munta ext4)</td></tr>
-          <tr><td><strong>Usuaris i permisos</strong></td><td>Permisos molt detallats i pestanya <em>Acceso efectivo</em></td><td>Model <code>rwx</code> simple i <code>sudo</code></td></tr>
-          <tr><td><strong>Còpies i tasques</strong></td><td>Programador de tareas unifica <code>cron</code> i <code>anacron</code></td><td>Tasques en text pla i còpies remotes amb <code>rsync</code></td></tr>
-        </tbody>
-      </table>
-
+      <h4>------------------------------------------------------------------------------------------------------------</h4>
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
   </section>
