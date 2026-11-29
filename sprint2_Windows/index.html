@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprint 2 · Gestió de programari i usuaris</title>
+<title>Sprint 2 · El duel: Windows contra Ubuntu</title>
 <link rel="stylesheet" href="../css/estils.css">
 </head>
 <body>
@@ -16,46 +16,102 @@
   </nav>
   <div class="hero-titol">
     <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints.html">Índex de sprints</a> / Sprint 2</p>
-    <h1>Sprint 2 · Gestió de programari i usuaris</h1>
-    <p class="subtitol">Índex d'apartats d'aquest sprint</p>
+    <h1>El duel · Windows contra Ubuntu</h1>
+    <p class="subtitol">Processos, formateig, particions, usuaris i permisos, còpies i tasques programades · Windows 10 o 11</p>
   </div>
 </header>
 
 <main class="contenidor">
   <section class="panell">
     <a id="index-apartats"></a>
+    <p><strong>Sprint 2:</strong> Instal·lació, Configuració de Programari de Base i Gestió de Fitxers (10h)</p>
     <table class="taula-apartats">
       <thead>
         <tr><th>#</th><th>Apartat</th></tr>
       </thead>
       <tbody>
-        <tr><td>1</td><td><a href="#apartat1">Gestors de paquets</a></td></tr>
-        <tr><td>2</td><td><a href="#apartat2">Permisos i propietaris d'arxius</a></td></tr>
+        <tr><td>1</td><td><a href="#apartat1">Assalt 1 · Processos i serveis</a></td></tr>
+        <tr><td>2</td><td><a href="#apartat2">Assalt 2 · Formateig i recuperació de dades</a></td></tr>
+        <tr><td>3</td><td><a href="#apartat3">Assalt 3 · Particions i sistemes de fitxers</a></td></tr>
+        <tr><td>4</td><td><a href="#apartat4">Assalt 4 · Usuaris i permisos NTFS</a></td></tr>
+        <tr><td>5</td><td><a href="#apartat5">Assalt 5 · Còpies de seguretat i tasques programades</a></td></tr>
       </tbody>
     </table>
 
+    <!-- ASSALT 1 -->
     <article class="apartat" id="apartat1">
-      <h2>1. Gestors de paquets</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-         tempor incididunt ut labore et dolore magna aliqua. El gestor de
-         paquets permet <strong>instal·lar, actualitzar i eliminar</strong>
-         programari de manera controlada.</p>
+      <h2>1. Assalt 1 · Processos i serveis</h2>
+      <p>Gestió de processos actius, comprovació d'estat i aturada controlada mitjançant el <strong>Administrador de tareas</strong> i ordres de PowerShell, culminant amb l'obertura de la Porta 1.</p>
       <ul>
-        <li>Actualitzar la llista de paquets disponibles.</li>
-        <li>Instal·lar un paquet nou.</li>
-        <li>Eliminar un paquet que ja no es fa servir.</li>
+        <li><strong>Captura 1:</strong> Identificació i gestió inicial dels processos.</li>
+        <li><strong>Captura 2:</strong> Comprovació i control d'execució des de consola.</li>
+        <li><strong>Captura 3:</strong> Verificació final de l'assalt i obertura de la Porta 1.</li>
       </ul>
+      <img src="../img/Captura1w.png" alt="Captura 1 - Assalt 1">
+      <img src="../img/Captura1_2w.png" alt="Captura 1.2 - Assalt 1">
+      <img src="../img/Captura2w.png" alt="Captura 2 - Assalt 1">
+      <img src="../img/Captura3w.png" alt="Captura 3 - Porta 1 oberta">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
+
+    <!-- ASSALT 2 -->
     <article class="apartat" id="apartat2">
-      <h2>2. Permisos i propietaris d'arxius</h2>
-      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
-         ut aliquip ex ea commodo consequat. Cada arxiu té un
-         <strong>propietari, un grup i uns permisos</strong> que en determinen
-         l'accés.</p>
-      <img src="../img/exemple.svg" alt="Exemple de captura de pantalla dels permisos d'un arxiu">
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-         dolore eu fugiat nulla pariatur.</p>
+      <h2>2. Assalt 2 · Formateig i recuperació de dades</h2>
+      <p>Comparativa entre el <strong>formateig ràpid</strong> (que només esborra la taula d'índexs NTFS i permet recuperar els fitxers amb el mateix hash SHA256) i el <strong>formateig complet</strong> (que sobreescriu tot el disc amb zeros fent impossible la recuperació).</p>
+      <ul>
+        <li><strong>Captura 4:</strong> Coincidència dels hashes SHA256 dels fitxers originals i els recuperats després del formateig ràpid, amb la Porta 2 oberta.</li>
+        <li><strong>Captura 5:</strong> Comprovació que la carpeta <code>C:\duel\despres</code> queda buida sense cap fitxer recuperable després del formateig complet.</li>
+      </ul>
+      <img src="../img/Captura4w.png" alt="Captura 4 - Hashes originals i recuperats">
+      <img src="../img/Captura4_2w.png" alt="Captura 4.2 - Porta 2 oberta">
+      <img src="../img/Captura4_3w.png" alt="Captura 4.3 - Verificació Assalt 2">
+      <img src="../img/Captura5w.png" alt="Captura 5 - Carpeta despres buida">
+      <img src="../img/Captura5_2w.png" alt="Captura 5.2 - Comprovació post-formateig complet">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <!-- ASSALT 3 -->
+    <article class="apartat" id="apartat3">
+      <h2>3. Assalt 3 · Particions i sistemes de fitxers</h2>
+      <p>Reducció d'un volum NTFS en calent sense perdre dades i creació d'una nova partició <code>RADIOLOGIA</code> amb <strong>clústers de 64 KiB (65536 bytes)</strong> muntada directament dins la carpeta <code>C:\duel\radiologia</code> sense lletra d'unitat.</p>
+      <ul>
+        <li><strong>Captura 6:</strong> Administración de discos amb la partició reduïda i el volum RADIOLOGIA, sortida de <code>fsutil</code> confirmant els 65536 bytes per clúster, comparativa de <em>Tamaño en disco</em> (4 KB vs 64 KB) i Porta 3 oberta.</li>
+      </ul>
+      <img src="../img/Captura6w.png" alt="Captura 6 - Administración de discos i fsutil">
+      <img src="../img/Captura6_2w.png" alt="Captura 6.2 - Propietats Tamaño en disco 4 KB">
+      <img src="../img/Captura6_3w.png" alt="Captura 6.3 - Propietats Tamaño en disco 64 KB">
+      <img src="../img/Captura6_4w.png" alt="Captura 6.4 - Porta 3 oberta">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <!-- ASSALT 4 -->
+    <article class="apartat" id="apartat4">
+      <h2>4. Assalt 4 · Usuaris i permisos NTFS</h2>
+      <p>Creació dels usuaris locals <code>ona</code> i <code>pau</code> i del grup <code>artistes</code>, configuració d'ACL explícites amb <code>icacls</code> sobre <code>C:\PixelForge\art</code> deshabilitant l'herència, i verificació real d'accés mitjançant <strong>Acceso efectivo</strong> i <code>runas</code>.</p>
+      <ul>
+        <li><strong>Captura 7:</strong> Pestanya <em>Acceso efectivo</em> d'en Pau (accés denegat), llista de permisos amb <code>icacls</code>, proves d'escriptura amb <code>runas</code> per a <code>pau</code> i <code>ona</code>, i Porta 4 oberta.</li>
+      </ul>
+      <img src="../img/Captura7w.png" alt="Captura 7 - Acceso efectivo i permisos icacls">
+      <img src="../img/Captura7_2w.png" alt="Captura 7.2 - Prova runas amb Pau">
+      <img src="../img/Captura7_3w.png" alt="Captura 7.3 - Prova runas amb Ona">
+      <img src="../img/Captura7_3_2w.png" alt="Captura 7.3.2 - Verificació fitxers creats">
+      <img src="../img/Captura7_4w.png" alt="Captura 7.4 - Porta 4 oberta">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <!-- ASSALT 5 -->
+    <article class="apartat" id="apartat5">
+      <h2>5. Assalt 5 · Còpies de seguretat i tasques programades</h2>
+      <p>Sincronització en mirall amb <code>robocopy /MIR</code>, simulació prèvia amb <code>/L</code> per evitar esborrats accidentals, recuperació de fitxers des de la còpia i automatització nocturna amb el <strong>Programador de tareas</strong>.</p>
+      <ul>
+        <li><strong>Captura 8:</strong> Sortida de <code>robocopy /MIR /L</code> mostrant <code>*Archivo EXTRA</code> i recuperació posterior de <code>ona.txt</code> cap a la carpeta original.</li>
+        <li><strong>Captura 9:</strong> Tasca <code>Copia de la nit</code> configurada al Programador de tareas amb els seus desencadenadors (diàriament a les 2:00 i en iniciar sessió), final del registre <code>copia.log</code> i Porta 5 oberta.</li>
+      </ul>
+      <img src="../img/Captura8w.png" alt="Captura 8 - Simulació robocopy /MIR /L">
+      <img src="../img/Captura8_2w.png" alt="Captura 8.2 - Recuperació amb robocopy">
+      <img src="../img/Captura9w.png" alt="Captura 9 - Programador de tareas i desencadenadors">
+      <img src="../img/Captura9_2w.png" alt="Captura 9.2 - Registre copia.log">
+      <img src="../img/Captura9_3w.png" alt="Captura 9.3 - Porta 5 oberta">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
   </section>
@@ -68,7 +124,7 @@
     </a>
     <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
   </p>
-  <p class="autoria">Autor/a: <strong>Nom Cognom1 Cognom2</strong> · Pràctica 0 · Sistemes Operatius (ISOPJ1)</p>
+  <p class="autoria">Autor/a: <strong>Jianwei</strong> · Sprint 2 · Sistemes Operatius (ISOPJ1)</p>
 </footer>
 
 </body>
