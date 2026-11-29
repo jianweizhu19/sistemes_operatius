@@ -116,15 +116,15 @@
       </div>
 
       <div class="bloc-imatge">
-        <p><strong>Eina utilitzada:</strong> QPhotoRec sobre la unitat formatejada completament</p>
-        <p><strong>Descripció:</strong> Segon escaneig després d'un <strong>formateig complet</strong> (desmarcant <em>Formato rápido</em>), finalitzant amb 0 fitxers recuperats.</p>
-        <img src="../Captura5w.png" alt="Captura 5 - Resultat de QPhotoRec després del formateig complet">
+        <p><strong>Eina utilitzada:</strong> Explorador de fitxers</p>
+        <p><strong>Descripció:</strong> Visualització de la carpeta <code>C:\duel\despres</code> sense cap fitxer recuperat després d'executar el formateig complet.</p>
+        <img src="../Captura5w.png" alt="Captura 5 - Explorador de fitxers amb la carpeta despres buida">
       </div>
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>Get-ChildItem C:\duel\despres -Recurse</code></p>
-        <p><strong>Descripció:</strong> Comprovació que la carpeta <code>C:\duel\despres</code> no conté cap fitxer recuperat després del formateig complet.</p>
-        <img src="../Captura5_2w.png" alt="Captura 5.2 - Carpeta despres buida">
+        <p><strong>Descripció:</strong> Comprovació per consola de la carpeta <code>C:\duel\despres</code> verificant que no s'ha recuperat cap arxiu.</p>
+        <img src="../Captura5_2w.png" alt="Captura 5.2 - Comprovació per consola de la carpeta despres">
       </div>
 
       <h4>------------------------------------------------------------------------------------------------------------</h4>
@@ -136,21 +136,21 @@
       <h2>3. Assalt 3 · Particions i sistemes de fitxers</h2>
 
       <div class="bloc-imatge">
-        <p><strong>Eina i comanda utilitzades:</strong> Administración de discos + <code>fsutil fsinfo ntfsinfo C:\duel\radiologia\</code></p>
-        <p><strong>Descripció:</strong> Reducció del volum <code>E:</code> en 400 MB, creació de la partició <code>RADIOLOGIA</code> muntada a <code>C:\duel\radiologia</code> sense lletra i sortida de <code>fsutil</code> confirmant <code>Bytes por clúster: 65536</code>.</p>
-        <img src="../Captura6w.png" alt="Captura 6 - Administración de discos i fsutil">
+        <p><strong>Eina utilitzada:</strong> Administración de discos (<code>diskmgmt.msc</code>)</p>
+        <p><strong>Descripció:</strong> Reducció del volum <code>E:</code> a 600 MB i creació de la nova partició <code>RADIOLOGIA</code> de 400 MB sense lletra d'unitat, muntada a la carpeta <code>C:\duel\radiologia</code>.</p>
+        <img src="../Captura6w.png" alt="Captura 6 - Administración de discos amb volum reduït i partició RADIOLOGIA">
       </div>
 
       <div class="bloc-imatge">
-        <p><strong>Eina utilitzada:</strong> Explorador de fitxers (<em>Propiedades</em> de <code>E:\informe.txt</code>)</p>
-        <p><strong>Descripció:</strong> Propietats del fitxer de 3.000 bytes a la unitat <code>E:</code>, on <em>Tamaño en disco</em> marca <strong>4,00 KB (4.096 bytes)</strong>.</p>
-        <img src="../Captura6_2w.png" alt="Captura 6.2 - Propiedades amb Tamaño en disco de 4 KB">
+        <p><strong>Comanda executada:</strong> <code>fsutil fsinfo ntfsinfo C:\duel\radiologia\</code></p>
+        <p><strong>Descripció:</strong> Verificació de la mida del clúster del nou volum, confirmant que <code>Bytes por clúster</code> és de <strong>65536</strong> (64 KiB).</p>
+        <img src="../Captura6_2w.png" alt="Captura 6.2 - Sortida de fsutil confirmant els bytes per clúster">
       </div>
 
       <div class="bloc-imatge">
-        <p><strong>Eina utilitzada:</strong> Explorador de fitxers (<em>Propiedades</em> de <code>C:\duel\radiologia\informe.txt</code>)</p>
-        <p><strong>Descripció:</strong> Propietats del mateix fitxer de 3.000 bytes al volum <code>RADIOLOGIA</code>, on <em>Tamaño en disco</em> passa a ser <strong>64,0 KB (65.536 bytes)</strong>.</p>
-        <img src="../Captura6_3w.png" alt="Captura 6.3 - Propiedades amb Tamaño en disco de 64 KB">
+        <p><strong>Eina utilitzada:</strong> Explorador de fitxers (<em>Propiedades</em> de <code>E:\informe.txt</code> i <code>C:\duel\radiologia\informe.txt</code>)</p>
+        <p><strong>Descripció:</strong> Comparativa de les finestres de propietats d'ambdós fitxers de 3.000 bytes: <em>Tamaño en disco</em> marca <strong>4,00 KB (4.096 bytes)</strong> a la unitat <code>E:</code> i <strong>64,0 KB (65.536 bytes)</strong> al volum <code>RADIOLOGIA</code>.</p>
+        <img src="../Captura6_3w.png" alt="Captura 6.3 - Comparativa de Propiedades amb Tamaño en disco">
       </div>
 
       <div class="bloc-imatge">
@@ -180,15 +180,15 @@
       </div>
 
       <div class="bloc-imatge">
-        <p><strong>Comandes executades:</strong> <code>runas /user:pau cmd</code> i <code>echo hola &gt; C:\PixelForge\art\pau.txt</code></p>
-        <p><strong>Descripció:</strong> Prova d'escriptura amb l'usuari <code>pau</code> retornant <strong>Acceso denegado</strong>.</p>
-        <img src="../Captura7_3w.png" alt="Captura 7.3 - Accés denegat amb runas per a Pau">
+        <p><strong>Comandes executades:</strong> <code>runas /user:pau cmd</code> i <code>runas /user:ona cmd</code></p>
+        <p><strong>Descripció:</strong> Obertura de dues terminals de consola independents iniciant sessió amb la identitat de l'usuari <code>pau</code> i de l'usuari <code>ona</code> respectivament.</p>
+        <img src="../Captura7_3w.png" alt="Captura 7.3 - Obertura de terminals amb runas per a Pau i Ona">
       </div>
 
       <div class="bloc-imatge">
-        <p><strong>Comandes executades:</strong> <code>runas /user:ona cmd</code> i <code>echo hola &gt; C:\PixelForge\art\ona.txt</code></p>
-        <p><strong>Descripció:</strong> Prova d'escriptura amb l'usuari <code>ona</code> (membre del grup <code>artistes</code>), creant el fitxer correctament.</p>
-        <img src="../Captura7_3_2w.png" alt="Captura 7.3.2 - Escriptura permesa amb runas per a Ona">
+        <p><strong>Comandes executades:</strong> <code>echo hola &gt; C:\PixelForge\art\pau.txt</code> i <code>echo hola &gt; C:\PixelForge\art\ona.txt</code></p>
+        <p><strong>Descripció:</strong> Prova d'escriptura a les dues terminals: en el cas de <code>pau</code> retorna <strong>Acceso denegado</strong> per falta de permisos, mentre que <code>ona</code> (membre del grup <code>artistes</code>) crea el fitxer correctament.</p>
+        <img src="../Captura7_3_2w.png" alt="Captura 7.3.2 - Resultat de les proves d'escriptura de Pau i Ona">
       </div>
 
       <div class="bloc-imatge">
@@ -231,7 +231,7 @@
 
       <div class="bloc-imatge">
         <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 5</code></p>
-        <p><strong>Descripció:</strong> Verificació de la tasca programada i del registre de còpies, obrint la <strong>Porta 5</strong>. Clau obtinguda: <strong><code>CRO</code></strong>.</p>
+        <p><strong>Descripció:</strong> Verificació de la tasca programada i del registre de còpies, obrint la <strong>Porta 5</strong>. Clau obtinguda: <strong><code>BRO</code></strong>.</p>
         <img src="../Captura9_3w.png" alt="Captura 9.3 - Porta 5 oberta">
       </div>
 
@@ -242,8 +242,12 @@
     <!-- PORTA FINAL -->
     <article class="apartat" id="porta-final">
       <h2>6. Porta final · Frase secreta</h2>
-      <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 6</code></p>
-      <p>En ajuntar les claus de les cinc portes en ordre s'obté la frase secreta final: <strong><code>+1000 D'AURA DUEL SUPERAT CRO</code></strong></p>
+
+      <div class="bloc-imatge">
+        <p><strong>Comanda executada:</strong> <code>powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 6</code></p>
+        <p><strong>Descripció:</strong> Obertura de la porta final reunint les cinc claus en ordre per obtenir la frase secreta completa: <strong><code>+1000 D'AURA DUEL SUPERAT BRO</code></strong>.</p>
+        <img src="../Captura_finalw.png" alt="Captura final - Porta 6 i frase secreta">
+      </div>
 
       <h4>------------------------------------------------------------------------------------------------------------</h4>
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
